@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Bootstrap demo</title>
+        <title>TF2BalProj</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         <link rel="stylesheet" href="../css/style.css">
         <link rel="stylesheet" href="../css/BalProjStyle.css">
@@ -29,10 +29,13 @@
         </nav>
         <section id="proj_over">
             <div class="container header_container d-flex justify-content-center align-items-center flex-column">
-                <h1 class="home_title fw-bold">TF Balance Project</h1>
-             
-                <a class="btn btn-primary" href="https://github.com/johndragstrafe/TFBalProj" target="_blank">GitHub Repo</a>
-                <div class="card glass_card d-flex justify-content-center flex-column">
+                <h1 class="home_title fw-bold m-5">TF Balance Project</h1>
+                
+                <a class="btn btn-primary project_link repo_link m-5" href="https://github.com/johndragstrafe/TFBalProj" target="_blank">GitHub Repo</a>
+                
+                <h3 class="text_ink fw-bold fs-1">Project Overview</h3>
+                <div class="card glass_card d-flex justify-content-center flex-column m-4 p-3">
+                   
                     <p class="text_ink">
                         This is a tool I developed as I started working on Pug Rebalance. In vanilla Titanfall 2 there are really only 1-3 (depending on who you ask) viable weapon options.
                         My goal in making PugRebal was to expand this list to include most, if not all hitscan weapons. 
@@ -64,12 +67,87 @@
             </div>
         </section>
         <section id="implementation">
-            
+            <div class="container header_container d-flex justify-content-center align-items-center flex-column">
+                <h3 class="text_ink fw-bold fs-1">Implementation</h3>
+
+                <div class="card glass_card d-flex justify-content-center flex-column m-4 p-3">
+                    <p class="text_ink">
+                        Titanfall handles range and damage falloff with a system of 3 range keyvalues and 3 damage keyvalues.
+                        They are labelled: <br>
+                        <br>
+                        - Near Range<br>
+                        - Far Range<br>
+                        - Very Far Range<br>
+                        - Near Damage<br>
+                        - Far Damage<br>
+                        - Very Far Damage<br>
+                        <br>
+                        Where at ranges below the near range, the weapon will simply do the near damage on hit. 
+                        At ranges above the very far range, the same logic applies to very far damage.
+                        However, between the near range and far range, the game will linearly interpolate between the near damage and far damage based on how far you are between near and far ranges.
+                        This math is repeated for damage at ranges between the far and very far range. 
+                        Keep in mind that, because hp is calculated in integer values, the graph created has a staircase shape, but you can still clearly see the near damage and very far damage range cap and the 2 slopes:
+                        <br>
+                        <br>
+                    </p>
+                    <div class="container-fluid text-center">
+                        <img src="../images/graph_example.png" class="big_img">
+                    </div>
+                    
+                    
+                    <p class="text_ink">
+                        <br>
+                        This graph was created by packing all relevant keyvalues together as a "playerweapon" struct typedef as you can see here: 
+                        <br>
+                    </p>
+                    <div class="container-fluid text-center">
+                        <img src="../images/struct.png" id="struct_img">
+                    </div>
+                    
+                    <p class="text_ink">
+                        <br>
+                        By passing a pointer to a struct of this kind into functions, we can create graphs such as the on above by doing operations on that data and printing the results of those operations to txt files. 
+                        From there we simply create a pipe to Gnuplot and plot that txt file full of data points. 
+                        <br>
+                        <br>
+                        I know that seems like a complicated process, but all it really boils down to is calling this function and passing in instances of a playerweapon holding relevant data.
+                    </p>
+                    <div class="container-fluid text-center">
+                        <img src="../images/graph_func.png" class="big_img">
+                    </div>
+                </div>
+            </div>
         </section>
         <section id="results">
+            <div class="container header_container d-flex justify-content-center align-items-center flex-column">
+                <h3 class="text_ink fw-bold fs-1">Results</h3>
 
+                <div class="card glass_card d-flex justify-content-center flex-column m-4 p-3">
+                    <p class="text_ink">
+                        By implementing a version of the above function that plots the TTK of 2 weapons against each other, we were able to create a set of keyvalues for each hitscan weapon that keeps the TTK between 0.3 and 0.4s and allows for each one to have some reason for use.
+                        Implementing these keyvalues in PugRebal has drastically increased the list of viable weapons that get used in our community pickup games. 
+                        Alongside this, by balancing the graphs such as the one below to minimize intersection points, we have allowed certain weapons to excel more or less at different ranges.
+                        This means that choosing your weapon becomes a much more engaging process and now involves thinking about the current map and your own playstyle, instead of just slapping on the objective best choice.
+                        <br>
+                        <br>
+                    </p>
+                    <div class="container-fluid text-center">
+                        <img src="../images/double_graph.png" class="big_img">
+                    </div>
+                </div>
+                
+            </div>
         </section>
-
+        <div class="container d-flex justify-content-center align-items-center mb-5">
+            <a class="btn project_link fs-1" href="../index.html">Back to Portfolio</a>
+        </div>
+        
+        <footer>
+            <p class="pt-5 text-center text_ink">
+                Rowan Morahan<br>
+                rowanbrdm@gmail.com
+            </p>
+        </footer>
         <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>       
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha384-GNFwBvfVxBkLMJpYMOABq3c+d3KnQxudP/mGPkzpZSTYykLBNsZEnG2D9G/X/+7D" crossorigin="anonymous" async></script>

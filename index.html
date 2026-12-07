@@ -51,8 +51,8 @@
             <div class="container d-flex justify-content-around section_container">
                 <div class="row g-4">
                     <div class="col-12 col-lg-6">
-                        <div class="card">
-                            <h4>headshot_here</h4>
+                        <div class="card" id="headshot_card">
+                            <img src="./images/headshot.png" id="headshot">
                         </div>
                     </div>
                     <div class="col-12 col-lg-6">
@@ -105,7 +105,7 @@
                                 <div class="m-3 d-flex align-items-center flex-column">
                                     <h6 class="fw-bold text-center">TFBalProj:</h6>
                                     <p class="text-center">
-                                        A small program I made that creates data files of weapon behaviors and pipes them to a GnuPlot termnial. I used this to balance the modded weapon keyvalues underneath Pug Rebalance.
+                                        A small program I made that creates data files of weapon behaviors and pipes them to a GnuPlot terminal. I used this to balance the modded weapon keyvalues underneath Pug Rebalance.
                                         <br>
                                     </p>
                                     <a href="./projects/TFBalProj.html" class="btn mobile_project_link">
@@ -116,7 +116,7 @@
                             
                             <div class="col-12 col-lg-6">
                                 <div class="m-3 d-flex align-items-center flex-column">
-                                    <h6 class="fw-bold text-center">Lurch Function Recreation:</h6>
+                                    <h6 class="fw-bold text-center">Lurch Function Re-Creation:</h6>
                                     <p class="text-center">
                                         Through an analysis of the Source engine lineage and in-game testing, I fully recreated the math behind Respawn Entertainments "Lurch" mechanic.
                                         <br>
@@ -158,7 +158,7 @@
                                 <div class="m-3 d-flex align-items-center flex-column">
                                     <h6 class="fw-bold text-center">Pug Rebalance:</h6>
                                     <p class="text-center">
-                                        A mod for my Titanfall 2 focused Discord community. Using the Northstar client framework it both modifies the behavior of the game and allows players to tune said behavior in-game, allowing for greater weapon variety and increased competetive integrity.
+                                        A mod for my Titanfall 2 focused Discord community. Using the Northstar client framework it both modifies the behavior of the game and allows players to tune said behavior in-game, allowing for greater weapon variety and increased competitive integrity.
                                         <br>
                                     </p>
                                     <a target="_blank" href="./projects/PugRebal.html" class="btn mobile_project_link">
@@ -424,6 +424,8 @@
                             
                             <h3 class="text-center m-4 resume_card_header">Work Experience</h3>
 
+                            <!-- work experience accordian -->
+
                             <div class="accordion m-3 mt-0" id="work_accordion">
 
                                 <div class="accordion-item">
@@ -532,20 +534,51 @@
                         </div>
                     </div>
                     <div class="col-12 d-flex justify-content-center">
-                        <a class="btn project_link fs-2">Download Resume PDF</a>
+                        <a class="btn project_link fs-2" href="./Resume Rowan Morahan (Dec 2026).pdf" download>Download Resume PDF</a>
                     </div>
                 </div>
 
                 
             </div>
         </section>
-        <section id="contact">
+        <section id="contact" class="pb-5">
             <div class="container d-flex justify-content-center section_container">
                 <h2 class="section_header">Contact Me</h2>
             </div>
+
+            <div class="container">
+                <form name="contact_me" id="contact_form" class="d-flex justify-content-center align-items-center flex-column">
+                    <p class="text-center text_ink">
+                        Feel Free to use the contact form below or email me directly at rowanbrdm@gmail.com!
+                    </p>
+                    <div id="input_con" class="d-flex justify-content-center flex-column">
+                        <div class="w-100 mb-3">
+                            <label for="get_name" class="text_ink">Your Name:</label>
+                            <input type="text" name="contact_me" id="get_name" placeholder="your name here" class="form-control" required>
+                        </div>
+                    
+                        <div class="w-100 mb-3">
+                            <label for="get_email" class="text_ink">Your Email</label>
+                            <input type="email" name="contact_me" id="get_email" placeholder="YourEmail@domain.com" class="form-control" required>
+                        </div>
+                        
+                        <div class="w-100 mb-4">
+                            <label for="contact_msg" class="text_ink">Your Message:</label>
+                            <textarea class="form-control" id="contact_msg" name="contact_me" rows="5" cols="40" placeholder="your message here"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn project_link contact_link">Get in Contact!</button>
+                    </div>
+                     
+                </form>
+            </div>
+
         </section>
         <footer>
-
+            <p class="pt-5 text-center text_ink">
+                Rowan Morahan<br>
+                rowanbrdm@gmail.com
+            </p>
         </footer>
 
         <!-- reg bs -->

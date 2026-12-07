@@ -66,6 +66,10 @@ nav{
     color: var(--ink_dark);
 }
 
+.big_img{
+    width: 75vw;
+}
+
 /*general bs class modification*/
 
 /* .card{
@@ -152,10 +156,6 @@ nav{
     pointer-events: none;
 }
 
-
-    
-
-
 #home_subtext{
     margin-top: 0;
     font-size: 2em;
@@ -194,7 +194,19 @@ nav{
 
 /*about me section*/
 
+#headshot_card{
+    position: relative;
+    overflow: hidden;
+    min-height: 632px;
+}
 
+#headshot{
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
 
 /*projects section*/
 
@@ -242,6 +254,7 @@ nav{
 .project_link:hover{
     background-color: var(--ryu_pink);
     border-color: var(--ink_dark);
+    color: var(--ink_dark);/*here cause there was some inconsistent misbehavior on link hovers*/
     text-decoration: underline;
 }
 
@@ -271,6 +284,11 @@ nav{
     .project_link{
         display: none;
     }
+}
+
+.repo_link{
+    width: 35vw;
+    font-size: 1.8em;
 }
 
 /*resume section*/
@@ -331,6 +349,22 @@ nav{
 .accordion-button i {
     transform: rotate(-180deg);
     transition: 0.3s ease;
+}
+
+/*contact*/
+
+#contact{
+    min-height: auto;
+}
+
+#input_con{
+    width: 60vw;
+}
+
+@media(max-width: 992px){
+    .contact_link{
+        display: inline-block;
+    }
 }
 
 /*footer*/

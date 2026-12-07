@@ -1,0 +1,13 @@
+#struct_img{
+    width: 25vw;
+}
+
+@media(max-width: 992px){
+    .project_link{
+        display: inline-block;
+    }
+}
+
+#results{
+    min-height: auto;
+}
