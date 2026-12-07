@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Bootstrap demo</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="../css/BalProjStyle.css">
+    </head>
+    <body>
+        <!----------------- nav (duh) ----------------->
+
+        <nav id="nav_main" class="navbar fixed-top navbar-expand-lg" data-bs-theme="dark"
+            aria-controls="nav_menu" aria-expanded="false" aria-label="Toggle navigation">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="../index.html">Back to Portfolio</a>
+                <button class="navbar-toggler m-3" type="button" data-bs-toggle="collapse" data-bs-target="#nav_menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="nav_menu">
+                    <ul class="navbar-nav justify-content-end mx-auto me-lg-0" id="nav_ul">
+                        <li class="nav-item"><a href="#proj_over" class="nav-link">Project Overview</a></li>
+                        <li class="nav-item"><a href="#implementation" class="nav-link">Implementation</a></li>
+                        <li class="nav-item"><a href="#results" class="nav-link">Results</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <section id="proj_over">
+            <div class="container header_container d-flex justify-content-center align-items-center flex-column">
+                <h1 class="home_title fw-bold">TF Balance Project</h1>
+             
+                <a class="btn btn-primary" href="https://github.com/johndragstrafe/TFBalProj" target="_blank">GitHub Repo</a>
+                <div class="card glass_card d-flex justify-content-center flex-column">
+                    <p class="text_ink">
+                        This is a tool I developed as I started working on Pug Rebalance. In vanilla Titanfall 2 there are really only 1-3 (depending on who you ask) viable weapon options.
+                        My goal in making PugRebal was to expand this list to include most, if not all hitscan weapons. 
+                        When assessing what makes a weapon viable, the most clear association was with how low its time to kill (TTK) was. 
+                        TTK can be calculated with this formula where STK = shots to kill and RPS = rounds per second: 
+                        <br>
+                        <br>
+                    </p>
+                    
+                    <h3 class="text_ink">\( TTK = \frac{(STK - 1)}{RPS} \)</h3>
+                    
+                    <p class="text_ink">
+                        <br>
+                        In our initial testing, it became painfully clear that changing the fire rate of weapons caused varying ranges of audio desync and should generally be avoided. 
+                        Titanfall 2 uses a weapon keyvalue system, so the remaining keyvalues that affect TTK are those that affect the STK.
+                        STK is determined by the damage a weapon does and damage in Titanfall is affected, not only by the set value, but also the distance you are from the enemy. 
+                        Headshots also scale the damage by a set amount. So that leaves us with 3 sets of values that we can tweak that will affect STK:
+                        <br>
+                        
+                    </p>
+                    <p class="text_ink text-left">
+                        - any keyvalues that affect damage<br>
+                        - any keyvalues that affect range<br>
+                        - any keyvalues that affect the headshot multiplier<br>
+
+                    </p>
+                </div>
+
+            </div>
+        </section>
+        <section id="implementation">
+            
+        </section>
+        <section id="results">
+
+        </section>
+
+        <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>       
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha384-GNFwBvfVxBkLMJpYMOABq3c+d3KnQxudP/mGPkzpZSTYykLBNsZEnG2D9G/X/+7D" crossorigin="anonymous" async></script>
+    </body>
+</html>

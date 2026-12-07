@@ -1,0 +1,342 @@
+/*naming convention: custom classes use snake case to differentiate from bs class kebab case*/
+
+
+/*general*/
+
+html, body{
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: var(--teal_dark);
+}
+
+h4{
+    font-weight: bold;
+}
+
+section{
+    padding-top: 5%;
+    min-height: 110vh;
+}
+
+:root{
+    --ink_dark: #d2ddc8;
+    --green_dark: #007427d8;
+    --blue_dark: #151E3F;
+    --teal_dark: #0F7173;
+    --blue_vdark: #030027;
+    --ryu_pink: #ce0b52;
+    --onyx_dark: #131112;
+    --bs_dark: #212529;
+    --thistle_dark: 
+    --border: var(--ink_dark);
+}
+
+.colour_class{
+    --ink_dark: #d2ddc8;
+    --green_dark: #0fc04a70;
+    --blue_dark: #0347c7;
+    --ryu_pink: #ec1b68;
+}
+
+nav{
+    background-color: var(--blue_dark);
+}
+
+/*general - custom classes*/
+
+.section_header{
+    font-size: 4em;
+}
+
+.section_container{
+    color: var(--ink_dark);
+    padding: 2.8em;
+}
+
+.glass_card{
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 3px solid var(--bs_dark);
+    
+}
+
+.text_ink{
+    color: var(--ink_dark);
+}
+
+/*general bs class modification*/
+
+/* .card{
+    transition: ease 0.4s;
+}
+
+.card:hover{
+    transform: scale(1.4);
+    transition: ease 0.4s;
+    z-index: 2;
+
+} */
+
+/*navbar*/
+
+
+
+/*bootstrap class modification - navbar*/
+
+.navbar-brand{
+    font-size: 3rem;
+    margin: 0;
+    padding: .25em 1.5em;
+    
+}
+
+.nav-link{
+    font-size: 1.8em;
+}
+
+.navbar-brand,
+.nav-link{
+    border: 4px solid transparent;
+    border-radius: 5px;
+    color: var(--ink_dark);
+}
+
+.navbar-brand:hover,
+.nav-link:hover{
+    color: var(--ryu_pink);
+    border: 4px solid var(--ryu_pink);
+    border-radius: 5px;
+    transition: color .25s, border .25s;
+}
+
+.nav-item{
+    width: fit-content;
+    padding-left: .5em;
+    padding-right: .5em;
+    height: 100%;
+    text-align: center;
+    border-radius: 5px;
+}
+
+/*992px cause hamburger starts at lg sizes*/
+@media(max-width: 992px){
+    .nav-item{
+        width: 100%;
+    }
+}
+
+.navbar-toggler:focus{
+    box-shadow: none;
+}
+
+.navbar-toggler[aria-expanded="true"]{
+    box-shadow: 0 0 0 .25rem var(--ryu_pink);
+}
+
+/*home section*/
+
+#home{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: 
+        url(../images/snow_cropped.png);
+    background-size: cover;
+}
+
+#home_title_card{
+    width: 70%;
+    pointer-events: none;
+}
+
+
+    
+
+
+#home_subtext{
+    margin-top: 0;
+    font-size: 2em;
+}
+
+/*fix font for small sizes*/
+
+@media(max-width: 768px){
+    #home_name{
+        font-size: 4.5em;
+    }
+    #home_subtext{
+        font-size: 1.2em;
+    }
+}
+
+@media(max-width: 500px){
+    #home_name{
+        font-size: 3.2em;
+    }
+    #home_subtext{
+        font-size: 0.8em;
+    }
+}
+
+.home_title{
+    margin: 10px 0;
+    width: 90%; 
+    color: var(--ink_dark);
+    font-size: 6em;
+}
+
+.header_container{
+    text-align: center;
+}
+
+/*about me section*/
+
+
+
+/*projects section*/
+
+.language_card{
+    color: var(--ink_dark);
+    padding: 0.8em;
+}
+
+/*so the buttons vertically align on desktop 
+(i hate that i cant use display grid for this)*/
+
+.mobile_project_link,
+.project_link{
+    color: var(--ink_dark);
+    text-decoration: none;
+    background-color: var(--green_dark);
+    border-color: var(--ink_dark);
+
+    /*for the shine anim*/
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/*shine anim content*/
+.mobile_project_link::before,
+.project_link::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent 10%,
+        rgba(255, 255, 255, 0.5) 50%,
+        transparent 90%
+    );
+    transform: skewX(-20deg);
+    pointer-events: none;
+}
+
+.mobile_project_link:hover,
+.project_link:hover{
+    background-color: var(--ryu_pink);
+    border-color: var(--ink_dark);
+    text-decoration: underline;
+}
+
+.mobile_project_link:hover::before,
+.project_link:hover::before{
+    animation: shine 0.6s ease-in-out;
+}
+
+@keyframes shine{
+    from { left: -75%; }
+    to   { left: 125%; }
+}
+
+.project_link{
+    display: inline-block;
+}
+
+.mobile_project_link{
+    display: none;
+}
+
+@media(max-width: 992px){
+    .mobile_project_link{
+        display: inline-block;
+    }
+    
+    .project_link{
+        display: none;
+    }
+}
+
+/*resume section*/
+
+@media(max-width: 992px){
+    #personal_header{
+        margin-top: 5%;
+    }
+}
+
+
+#edu_body{
+    background-color: #fff;
+    border-radius: 5px;
+}
+
+.inline_link{
+    text-decoration: none;
+    
+}
+
+.inline_link:hover{
+    text-decoration: underline;
+    color: var(--ryu_pink);
+}
+
+.resume_card{
+    background: var(--blue_dark);
+}
+
+.resume_card_header{
+    text-align: center;
+    font-weight: bold;
+    color: var(--ink_dark);
+}
+
+.resume_card_text{
+    color: var(--ink_dark);
+}
+
+/*bs accordian mods*/
+
+.accordion-body{
+    padding: 2%;
+}
+
+.accordion-button::after{
+    display: none;
+}
+
+/*rotate plus into x*/
+.accordion-button:not(.collapsed) i {
+    transform: rotate(225deg);
+    transition: 0.3s ease;
+}
+
+/*rotate x into plus*/
+.accordion-button i {
+    transform: rotate(-180deg);
+    transition: 0.3s ease;
+}
+
+/*footer*/
+
+footer{
+    height: 15vh;
+    min-height: 40px;
+    background: var(--blue_dark);
+}

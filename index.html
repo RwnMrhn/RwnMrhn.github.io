@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Rowan Morahan Portfolio</title>
+        <!-- bs icons -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+        <!-- actual bs -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+
+        <!----------------- nav (duh) ----------------->
+
+        <nav id="nav_main" class="navbar fixed-top navbar-expand-lg" data-bs-theme="dark"
+            aria-controls="nav_menu" aria-expanded="false" aria-label="Toggle navigation">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#home">Home</a>
+                <button class="navbar-toggler m-3" type="button" data-bs-toggle="collapse" data-bs-target="#nav_menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="nav_menu">
+                    <ul class="navbar-nav justify-content-end mx-auto me-lg-0" id="nav_ul">
+                        <li class="nav-item"><a href="#about_me" class="nav-link">About Me</a></li>
+                        <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+                        <li class="nav-item"><a href="#resume" class="nav-link">Resume</a></li>
+                        <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <section id="home">
+            <div class="container header_container d-flex justify-content-center">
+                <div class="card glass_card align-items-center" id="home_title_card">
+                    <h1 id="home_name" class="home_title">Rowan Morahan</h1>
+                    <h4 id="home_subtext" class="home_title">Personal Porfolio</h4>
+                </div>
+
+            </div>
+        </section>
+
+        <!------------------ about me section ------------------>
+
+        <section id="about_me" class="container-fluid">
+
+            <div class="container d-flex justify-content-center section_container">
+                <h2 class="section_header">About Me</h2>
+            </div>
+            <div class="container d-flex justify-content-around section_container">
+                <div class="row g-4">
+                    <div class="col-12 col-lg-6">
+                        <div class="card">
+                            <h4>headshot_here</h4>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <div id="bio_card" class="card p-2">
+                            <h4 class="text-center">Bio</h4>
+                            <div class="card-body">
+                                <p class="text-center">
+                                    Hi! My name is Rowan. I'm a computer science student who's lived on Vancouver Island my whole life. When I was young, I used to live near Shawnigan Lake.
+                                    This allowed me to develop a great appreciation for the outdoors and I love getting out to wakeboard in the summer or go skiing in the winter.
+                                    I also love to take photos of the landscape when I do, such as the background photos featured on this page. 
+                                    <br>
+                                    <br>
+                                    For as long as I can remember I've always been interested in learning about how the things I interact with on a daily basis work. 
+                                    This naturally led me to the field of computer science since, in my experience, the biggest 'black box' that most people interact with all the time is the computer. 
+                                    As my understanding developed, so did my fascination. I love learning the ins-and-outs of how we interact with computers, and especially when I get to do that directly when writing code. 
+                                    This is what initally led to me learning C and writing some small programs in it. 
+                                    As my understanding developed, so too did my wish to apply it to my hobbies, such as the games I play, and making the slighly larger programs you can find on this page.
+                                    <br>
+                                    <br>
+                                    More recently, I've been experimenting with C++ in my free time and have been learning about low-level applications of C and C++. 
+                                    Because of this, my current career desires involve prospects in systems, graphics, or firmware programming. 
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+
+            </div>
+
+        </section>
+
+        <!-------------------- projects section ------------------->
+
+        <section id="projects" class="container-fluid">
+            <div class="container d-flex justify-content-center section_container">
+                <h2 class="section_header">Projects</h2>
+            </div>
+            
+            <div class="container d-flex flex-column align-items-center section_container">
+                
+                <!-- c project card -->
+
+                <div class="card glass_card language_card m-5" id="c_projects">
+                    <h4 class="text-center">C</h4>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12 col-lg-6">
+                                <div class="m-3 d-flex align-items-center flex-column">
+                                    <h6 class="fw-bold text-center">TFBalProj:</h6>
+                                    <p class="text-center">
+                                        A small program I made that creates data files of weapon behaviors and pipes them to a GnuPlot termnial. I used this to balance the modded weapon keyvalues underneath Pug Rebalance.
+                                        <br>
+                                    </p>
+                                    <a href="./projects/TFBalProj.html" class="btn mobile_project_link">
+                                        Check It Out!
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 col-lg-6">
+                                <div class="m-3 d-flex align-items-center flex-column">
+                                    <h6 class="fw-bold text-center">Lurch Function Recreation:</h6>
+                                    <p class="text-center">
+                                        Through an analysis of the Source engine lineage and in-game testing, I fully recreated the math behind Respawn Entertainments "Lurch" mechanic.
+                                        <br>
+                                    </p>
+                                    <a href="./projects/LurchRec.html" class="btn mobile_project_link">
+                                        Check It Out!
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-6 d-flex justify-content-center">
+                                <a href="./projects/TFBalProj.html" class="btn project_link">
+                                    Check It Out!
+                                </a>
+                            </div>
+
+                            <div class="col-6 d-flex justify-content-center">
+                                <a href="./projects/LurchRec.html" class="btn project_link">
+                                    Check It Out!
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- rSquirrel project card -->
+
+                <div class="card glass_card language_card m-5" id="rSquirrel_projects">
+                    <h4 class="text-center">rSquirrel</h4>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12 col-lg-6">
+                                <div class="m-3 d-flex align-items-center flex-column">
+                                    <h6 class="fw-bold text-center">Pug Rebalance:</h6>
+                                    <p class="text-center">
+                                        A mod for my Titanfall 2 focused Discord community. Using the Northstar client framework it both modifies the behavior of the game and allows players to tune said behavior in-game, allowing for greater weapon variety and increased competetive integrity.
+                                        <br>
+                                    </p>
+                                    <a target="_blank" href="./projects/PugRebal.html" class="btn mobile_project_link">
+                                        Check It Out!
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <div class="m-3 d-flex align-items-center flex-column">
+                                    <h6 class="fw-bold text-center">HUD mods:</h6> 
+                                    <p class="text-center">
+                                        A collection of small mods I wrote also using the Northstar client. They use decompiled script functions and existing game logic to draw useful data to the player's heads up display.
+                                        <br>
+                                        <br>
+                                    </p>
+                                    <a target="_blank" href="./projects/HudMods.html" class="btn mobile_project_link">
+                                        Check It Out!
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6 d-flex justify-content-center">
+                                <a target="_blank" href="./projects/PugRebal.html" class="btn project_link">
+                                    Check It Out!
+                                </a>
+                            </div>
+                            <div class="col-6 d-flex justify-content-center">
+                                <a href="./projects/HudMods.html" class="btn project_link">
+                                    Check It Out!
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+            </div>
+        </section>
+
+        <!---------------- resume section ------------------->
+
+        <section id="resume">
+            <div class="container d-flex justify-content-center section_container">
+                <h2 class="section_header">Resume</h2>
+            </div>
+            <div class="container section_container">
+                <div class="row g-5">
+                    <div class="col-12">
+
+                        <!-- skills card -->
+                        
+                        <div class="card resume_card p-3 pt-0" id="skills_card">
+                            <h3 class="text-center m-4 resume_card_header">Skills</h3>
+                            <div class="row">
+                                <div class="col-12 col-lg-6">
+
+                                    <h4 class="resume_card_header">Technical Skills</h4>
+                                    
+                                        <!-- technical accordion-->
+
+                                        <div class="accordion" id="technical_accordion">
+
+                                            <div class="accordion-item">
+                                                <h4 class="accordion-header">
+                                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                    data-bs-target="#C_CPP" aria-expanded="false" aria-controls="#C_CPP">
+                                                    <div class="container-fluid">
+                                                        <div class="row align-items-center">
+                                                            <div class="col-6 d-flex justify-content-start p-0">C/C++ Programming</div>
+                                                            <div class="col-6 d-flex justify-content-end"><i class="bi bi-plus-circle-fill"></i></div>
+                                                        </div>
+                                                    </div>
+                                                </button>
+                                                </h4>
+                                                <div id="C_CPP" class="accordion-collapse collapse" data-bs-parent="#technical_accordion">
+                                                    <div class="accordion-body">
+                                                        <p>
+                                                            I am comfortable using most/all of the C standard library and have a strong grasp on pointers and memory. 
+                                                            I also have a good grasp on the basics of C++ OOP and general utility objects like smart pointers and fstream objects.
+                                                        </p>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        
+                                            <div class="accordion-item">
+                                                <h4 class="accordion-header">
+                                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                    data-bs-target="#web_dev" aria-expanded="false" aria-controls="#web_dev">
+                                                    <div class="container-fluid">
+                                                        <div class="row align-items-center">
+                                                            <div class="col-6 d-flex justify-content-start p-0">Website Development</div>
+                                                            <div class="col-6 d-flex justify-content-end"><i class="bi bi-plus-circle-fill"></i></div>
+                                                        </div>
+                                                    </div>
+                                                </button>
+                                                </h4>
+                                                <div id="web_dev" class="accordion-collapse collapse" data-bs-parent="#technical_accordion">
+                                                    <div class="accordion-body">
+                                                        <p>
+                                                           Assuming you're reading this, I understand the basics of how to host a webpage on GitHub Pages. 
+                                                           I am also quite comfortable using HTML, CSS, and Bootstrap to make a responsive and good-looking frontend.
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    
+                                            <div class="accordion-item">
+                                                <h4 class="accordion-header">
+                                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                    data-bs-target="#project_design" aria-expanded="false" aria-controls="#project_design">
+                                                    <div class="container-fluid">
+                                                        <div class="row align-items-center">
+                                                            <div class="col-6 d-flex justify-content-start p-0">Project Design</div>
+                                                            <div class="col-6 d-flex justify-content-end"><i class="bi bi-plus-circle-fill"></i></div>
+                                                        </div>
+                                                    </div>
+                                                </button>
+                                                </h4>
+                                                <div id="project_design" class="accordion-collapse collapse" data-bs-parent="#technical_accordion">
+                                                    <div class="accordion-body">
+                                                        <p>
+                                                            As shown in my <a href="#projects" class="inline_link">projects</a>, I have worked on multiple small projects start-to-finish.
+                                                            Collaberative projects, such as Pug Rebalance, have certainly forced me to develop my ability to plan and implement specific features and communicate the high level design to my collaborators.
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                   
+                                </div>
+
+
+                                <div class="col-12 col-lg-6">
+                                    <h4 class="resume_card_header" id="personal_header">Personal Skills</h4>
+
+                                    <!-- personal accordian -->
+
+                                    <div class="accordion" id="personal_accordion">
+                                        <div class="accordion-item">
+                                            <h4 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#problem_solve" aria-expanded="false" aria-controls="#problem_solve">
+                                                <div class="container-fluid">
+                                                    <div class="row align-items-center">
+                                                        <div class="col-6 d-flex justify-content-start p-0">Problem Solving/Learning </div>
+                                                        <div class="col-6 d-flex justify-content-end"><i class="bi bi-plus-circle-fill"></i></div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            </h4>
+                                            <div id="problem_solve" class="accordion-collapse collapse" data-bs-parent="#personal_accordion">
+                                                <div class="accordion-body">
+                                                    <p>
+                                                        All of the projects previously showcased were made with 100% self-taught knowledge.
+                                                        When I am posed with a question or problem, I can effectively research and learn how to approach and solve it. 
+                                                        I thoroughly enjoy being given an open-ended problem and finding and implementing an elegant solution.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                
+                                        <div class="accordion-item">
+                                            <h4 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#w_comms" aria-expanded="false" aria-controls="#w_comms">
+                                                <div class="container-fluid">
+                                                    <div class="row align-items-center">
+                                                        <div class="col-6 d-flex justify-content-start p-0">Oral and Written Communication</div>
+                                                        <div class="col-6 d-flex justify-content-end"><i class="bi bi-plus-circle-fill"></i></div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            </h4>
+                                            <div id="w_comms" class="accordion-collapse collapse" data-bs-parent="#personal_accordion">
+                                                <div class="accordion-body">
+                                                    <p>
+                                                        I am very capable of communicating my ideas eloquently and constructively in most, if not all mediums and 
+                                                        I can to tailor my approach and language to whatever the situation calls for.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="accordion-item">
+                                            <h4 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#crit_analysis" aria-expanded="false" aria-controls="#crit_analysis">
+                                                <div class="container-fluid">
+                                                    <div class="row align-items-center">
+                                                        <div class="col-6 d-flex justify-content-start p-0">Critical Analysis</div>
+                                                        <div class="col-6 d-flex justify-content-end"><i class="bi bi-plus-circle-fill"></i></div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            </h4>
+                                            <div id="crit_analysis" class="accordion-collapse collapse" data-bs-parent="#personal_accordion">
+                                                <div class="accordion-body">
+                                                    <p>
+                                                        I am able to conceptualize complex ideas and analyze their implications and inconsistencies. 
+                                                        I can keep track of many details at once, find conflicts, and provide possible solutions. 
+                                                    </p>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                
+                                        <div class="accordion-item">
+                                            <h4 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#leader" aria-expanded="false" aria-controls="#leader">
+                                                <div class="container-fluid">
+                                                    <div class="row align-items-center">
+                                                        <div class="col-6 d-flex justify-content-start p-0">Leadership</div>
+                                                        <div class="col-6 d-flex justify-content-end"><i class="bi bi-plus-circle-fill"></i></div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            </h4>
+                                            <div id="leader" class="accordion-collapse collapse" data-bs-parent="#personal_accordion">
+                                                <div class="accordion-body">
+                                                    <p>
+                                                        I have the ability to consistently communcate well and keep track of what multiple people are doing.
+                                                        I understand that when I am leading, it is my responisibility to make sure deadlines are met a specifications are hit.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="accordion-item">
+                                            <h4 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#teamwork" aria-expanded="false" aria-controls="#teamwork">
+                                                <div class="container-fluid">
+                                                    <div class="row align-items-center">
+                                                        <div class="col-6 d-flex justify-content-start p-0">Teamwork</div>
+                                                        <div class="col-6 d-flex justify-content-end"><i class="bi bi-plus-circle-fill"></i></div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            </h4>
+                                            <div id="teamwork" class="accordion-collapse collapse" data-bs-parent="#personal_accordion">
+                                                <div class="accordion-body">
+                                                    <p>
+                                                        As I mentioned above, I can keep track of what my collaborators responisibilities are and understand how team dynamics need to operate in order for a project to be completed.
+                                                        Due to this understanding, I can communicate with my collaborators more effectively as the project evolves.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                             
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <div class="card resume_card" id="work_card">
+                            
+                            <h3 class="text-center m-4 resume_card_header">Work Experience</h3>
+
+                            <div class="accordion m-3 mt-0" id="work_accordion">
+
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#rowing_coach" aria-expanded="false" aria-controls="rowing_coach">
+                                        <div class="container-fluid">
+                                            <div class="row align-items-center">
+                                                <div class="col-6 d-flex justify-content-start p-0">Novice Rowing Coach</div>
+                                                <div class="col-6 d-flex justify-content-end"><i class="bi bi-plus-circle-fill"></i></div>
+                                            </div>
+                                        </div>
+                                    </button>
+                                    </h4>
+                                    <div id="rowing_coach" class="accordion-collapse collapse" data-bs-parent="#work_accordion">
+                                        <div class="accordion-body">
+                                            <h6 class="fw-bold">Victoria City Rowing Club</h6>
+                                            <br>
+                                            <p>
+                                                I was responsible for teaching the fundamentals of rowing to groups of adults who have never been exposed to it before. 
+                                                I had to communicate my knowledge effectively to inexperienced athletes and give constructive critisizm in a positive manner.
+                                            </p>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#drywall_packer" aria-expanded="false" aria-controls="drywall_packer">
+                                        <div class="container-fluid">
+                                            <div class="row align-items-center">
+                                                <div class="col-6 d-flex justify-content-start p-0">Drywall Delivery Packer</div>
+                                                <div class="col-6 d-flex justify-content-end"><i class="bi bi-plus-circle-fill"></i></div>
+                                            </div>
+                                        </div>
+                                    </button>
+                                    </h4>
+                                    <div id="drywall_packer" class="accordion-collapse collapse" data-bs-parent="#work_accordion">
+                                        <div class="accordion-body">
+                                            <h6 class="fw-bold">Slegg Building Materials</h6>
+                                            <br>
+                                            <p>
+                                                As an on-site drywall packer it was my job to make sure the delivery was done safely and efficiently. 
+                                                When arriving at a delivery site, I would communicate with the site manager, assess the logistics of the delivery, and do all the necessary setup for the crane truck to be operated safely. 
+                                                I would then unload the material off the crane and into the jobsite, usually at heights exceeding 2 stories of elevation.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                          
+                                <div class="accordion-item">
+                                    <h4 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#legal_assistant" aria-expanded="false" aria-controls="legal_assistant">
+                                        <div class="container-fluid">
+                                            <div class="row align-items-center">
+                                                <div class="col-6 d-flex justify-content-start p-0">Legal Assistant</div>
+                                                <div class="col-6 d-flex justify-content-end"><i class="bi bi-plus-circle-fill"></i></div>
+                                            </div>
+                                        </div>
+                                    </button>
+                                    </h4>
+                                    <div id="legal_assistant" class="accordion-collapse collapse" data-bs-parent="#work_accordion">
+                                        <div class="accordion-body">
+                                            <h6 class="fw-bold">Morahan & Co Law Offices</h6>
+                                            <p>
+                                                General purpose legal assistant. Some of my responisibilities included drafting motions and memos, analyzing evidence for inconsistencies and conducting client interviews.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                           </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <div class="card resume_card" id="edu_card">
+                            <h3 class="text-center m-4 resume_card_header">Education</h3>
+                            <div class="m-3 p-3" id="edu_body">
+                                <div>
+                                    <h5>Post-Secondary:</h5>
+                                    
+                                    <div>
+                                        <h4>Camosun ICS Diploma (current program)</h4>
+                                        <p>
+                                            Started in the Fall of 2026. So far, developed a basic understanding of frontend web development, simple systems administration and the basics of Java programming.
+                                        </p>
+                                    </div>
+                                </div>
+                                <br>
+                                <div>
+                                    <h5>High School:</h5>
+                                    <div>
+                                        <h4>Glenlyon Norfolk Dogwood Diploma</h4>
+                                        <p>
+                                            Graduated with all courses taken being IB level, with Physics and English being done at the HL IB level. 
+                                            A member of the Debate, and Model United Nations clubs.
+                                        </p>
+                                    </div>
+                                    <br>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    <div class="col-12 d-flex justify-content-center">
+                        <a class="btn project_link fs-2">Download Resume PDF</a>
+                    </div>
+                </div>
+
+                
+            </div>
+        </section>
+        <section id="contact">
+            <div class="container d-flex justify-content-center section_container">
+                <h2 class="section_header">Contact Me</h2>
+            </div>
+        </section>
+        <footer>
+
+        </footer>
+
+        <!-- reg bs -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <!-- masonry -->
+        <script src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha384-GNFwBvfVxBkLMJpYMOABq3c+d3KnQxudP/mGPkzpZSTYykLBNsZEnG2D9G/X/+7D" crossorigin="anonymous" async></script>
+    </body>
+</html>

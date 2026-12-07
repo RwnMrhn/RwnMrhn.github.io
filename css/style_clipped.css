@@ -1,0 +1,227 @@
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+h4 {
+    text-align: center;
+}
+
+:root {
+    --ink_dark: #d2ddc8;
+    --green_dark: #007427d8;
+    --blue_dark: #254add;
+    --ryu_pink: #ce0b52;
+    --dark_bean: #3a081d;
+}
+
+.colour_class {
+    --ink_dark: #d2ddc8;
+    --green_dark: #0fc04a70;
+    --blue_dark: #0347c7;
+    --ryu_pink: #ec1b68;
+}
+
+nav{
+    background-color: var(--blue_dark);
+    
+}
+
+/*general sections*/
+
+.section_container{
+    padding: 2.5em;
+}
+
+/*nav border styling*/
+
+.nav_clip::before,
+.nav_clip::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.nav_clip::before{
+    background-color: var(--dark_bean);
+    z-index: -2;
+}
+
+.nav_clip::after{
+    background: var(--background);
+    z-index: -1;
+    clip-path: polygon(
+        /* top left a */
+        var(--border_width)
+        calc(100% - var(--border_width)),
+        /* top left b */
+        var(--border_width)
+        var(--border_width), 
+        /* top right */
+        calc(100% - var(--border_width))
+        var(--border_width),
+        /* bottom right a */
+        calc(100% - var(--border_width)) 
+        calc(100% - (var(--clip_edge) + var(--border_width) * .5)),
+        /* bottm right b */
+        calc(100% - (var(--clip_edge) + var(--border_width) * .5)) 
+        calc(100% - var(--border_width)),
+        /* bottom left */
+        var(--border_width)
+        calc(100% - var(--border_width))
+    );
+}
+
+
+.nav_clip{
+    --clip_edge: 3em;
+    --border_width: .5em;
+    --background: var(--blue_dark);
+    isolation: isolate;
+    clip-path: polygon(
+        /* top left a */
+        0% 0,
+        /* top left b */
+        0 0,
+        /* top right */
+        100% 0,
+        /* bottom right a */
+        100% calc(100% - var(--clip_edge)),
+        /* bottm right b */
+        calc(100% - var(--clip_edge)) 100%,
+        /* bottom left */
+        0 100%
+    );
+}
+
+.navbar_custom_brand {
+    font-size: 3em;
+}
+
+#nav_ul{
+    width: 80%;
+    height: 100%;
+    padding: 0 2em;
+}
+
+#home{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 90vh;
+    background: 
+        url(../images/Screenshot_20261127_101547_Gallery.jpg);
+    background-size: cover;
+}
+
+/*bootstrap class modification - navbar*/
+
+.navbar-brand{
+    font-size: 3rem;
+    margin: 0;
+    padding: .25em 1.5em;
+}
+
+.nav-link{
+    font-size: 1.8em;
+    width: 100%;
+}
+
+.nav-link:hover{
+    color: var(--ryu_pink);
+}
+
+.nav-item{
+    min-width: 18%;
+    height: 100%;
+    text-align: center;
+}
+
+/*home section*/
+
+.header_container{
+    text-align: center;
+}
+
+/*about me section*/
+
+#about_me{
+    height: 100vh;
+}
+
+#bio_card{
+    --background: var(--green_dark);
+    --clip_edge: 1em;
+    --border_color: var(--dark_bean);
+    --border_width: .5em;
+    
+}
+
+/*custom bootstrap cards ( i like my clip path card style :) )*/
+
+.card{
+
+    /*set vars in specific card type class or id*/
+
+    padding: 1em;
+    border: none;
+    isolation: isolate;
+    position: relative;
+    clip-path: polygon(
+        /* top left a */
+        0% var(--clip_edge),
+        /* top left b */
+        var(--clip_edge) 0,
+        /* top right */
+        100% 0,
+        /* bottom right a */
+        100% calc(100% - var(--clip_edge)),
+        /* bottm right b */
+        calc(100% - var(--clip_edge)) 100%,
+        /* bottom left */
+        0 100%
+    );
+    transition: 0.4s ease;
+    display: flex;
+}
+
+.card::before,
+.card::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.card::before{
+    background-color: var(--border_color);
+    z-index: -2;
+}
+
+.card::after{
+    background: var(--background);
+    z-index: -1;
+    clip-path: polygon(
+        /* top left a */
+        var(--border_width)
+        calc(var(--clip_edge) + var(--border_width) * .5),
+        /* top left b */
+        calc(var(--clip_edge) + var(--border_width) * .5) 
+        var(--border_width),
+        /* top right */
+        calc(100% - var(--border_width))
+        var(--border_width),
+        /* bottom right a */
+        calc(100% - var(--border_width)) 
+        calc(100% - (var(--clip_edge) + var(--border_width) * .5)),
+        /* bottm right b */
+        calc(100% - (var(--clip_edge) + var(--border_width) * .5)) 
+        calc(100% - var(--border_width)),
+        /* bottom left */
+        var(--border_width)
+        calc(100% - var(--border_width))
+    );
+}
+
+
