@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Bootstrap demo</title>
+        <title>HUD Mods</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         <link rel="stylesheet" href="../css/style.css">
         <link rel="stylesheet" href="../css/HudModsStyle.css">
@@ -23,32 +23,142 @@
                         <li class="nav-item"><a href="#proj_over" class="nav-link">Project Overview</a></li>
                         <li class="nav-item"><a href="#implementation" class="nav-link">Implementation</a></li>
                         <li class="nav-item"><a href="#results" class="nav-link">Results</a></li>
+                        <li class="nav-item"><label for="theme_changer" class="nav-link theme_label"></label></li>
                     </ul>
                 </div>
             </div>
         </nav>
+
+        <input type="checkbox" id="theme_changer" hidden>
+
         <section id="proj_over">
-            <div class="container header_container d-flex justify-content-center flex-column">
-                <h1 class="home_title">HUD Mods</h1>
-             
-                <a class="btn btn-primary" href="https://github.com/johndragstrafe/hud_mods" target="_blank">GitHub Repo</a>
-                <div class="d-flex justify-content-center">
+            <div class="container header_container d-flex justify-content-center align-items-center flex-column">
+                
+                <div class="card glass_card align-items-center mt-5 mb-3" id="home_title_card">
+                    <h1 class="fw-bold home_title">HUD Mods</h1>
+                </div>
+
+                <a class="btn project_link repo_link m-5" href="https://github.com/johndragstrafe/hud_mods" target="_blank">GitHub Repo</a>
+                
+                
+                <div class="card glass_card d-flex justify-content-center flex-column m-4 p-3">
+                    <h3 class="text_ink fw-bold fs-1">Project Overview</h3>
+
                     <p class="text_ink">
+                        <br>
                         Unlike the other projects showcased, this is a collection of a few small mods, as opposed to one big project. 
-                        HUD stands for "heads up display" and these mods are loosely based off of an unoptimized version of the HealthHud mod in the repo
+                        HUD stands for "heads up display" and these mods are loosely based off of an unoptimized version of the HealthHud mod in the repo. 
+                        Unfortunately, I no longer have the original version. 
+                        <br>
+                        <br>
+                        The mods that I wrote by hand are the ones with the Ryu prefix, so that would be the frametime test, ammo hud, and drag hud mods. 
+                        The frametime test mod is very, <i>very</i> simple. It simply uses the existing framework to draw the frametime (or deltatime if you're weird) to the hud. 
+                        The ammo hud mod is a little bit more complex, but not by much. 
+                        Though I will say that there were some serious debugging nightmares due to entity destruction edge cases causing it to freeze.
+                        The most complex, by far, is my drag hud mod. 
+                        It involves threading way more functions and taking advatage of Respawn's robust entity-signal system in order to count a player's lurch inputs every time they jump.
+                        <br>
+                        <br>
+                        While not nearly as large or complex as PugRebal, I wanted to inlcude these because it exhibits how my scripting has improved over time; going from a simple frametime display to a much more complex, multithreaded program. 
                     </p>
                 </div>
 
             </div>
         </section>
         <section id="implementation">
-            
+            <div class="container header_container d-flex justify-content-center align-items-center flex-column">
+
+                <div class="card glass_card d-flex justify-content-center flex-column m-4 p-3">
+                    <h3 class="text_ink fw-bold fs-1">Implementation</h3>
+
+                    <p class="text_ink">
+                        <br>
+                        As I previously mentioned, the frame hud mod is adorably simple. 
+                        I believe it was the very first rSquirrel script I ever actually wrote. 
+                        This is really the only part of the mod that isn't just a part of the health hud framework.
+                    </p>
+
+                    <div class="container-fluid text-center">
+                        <img src="../images/framehud.png">
+                    </div>
+                    
+                    <p class="text_ink">
+                        <br>
+                        While it's pretty much not worth mentioning, I thought I would showcase it as a way to benchmark where I started. 
+                        <br>
+                        <br>
+                        The ammo hud mod does take things up a couple notches in complexity. Though most of that isn't from creating the base functionality.
+                        Getting the mod inconsistently working is actually barely more complex than the frame hud mod. 
+                        However, due to the fact we are pulling data from a player entity, multiple checks are needed to keep the mod from freezing and requiring the player to restart their game to get it working again.
+                    </p>
+
+                    <div class="container-fluid text-center">
+                        <img src="../images/ammohud.png">
+                    </div>
+                    
+                    <p class="text_ink">
+                        <br>
+                        The main functionality of the drag hud mod is too large to go through in a reasonable amount of space, but I want to focus in on the 3 functions on the very end of the thread chain.
+                        <br>
+                    </p>
+
+                    <div class="container-fluid text-center">
+                        <img src="../images/draghud.png">
+                    </div>
+
+                    <p class="text_ink">
+                        <br>
+                        Don't worry I'm not going to try to talk through how this works step-by-step. 
+                        The main reason I wanted to show this off is because it is a great example of using Respawn's entity-signal system to great effect.
+                        By inserting a WaitSignal call into a while(true) loop, I have effectively created a custom listener for whatever signal is specified. 
+                        In this case, it's listening for client player jump signals to start counting lurch inputs, but there are many, <i>many</i> more applications throughout the game's scripts.
+                        <br>
+                    </p>
+
+                </div>
+            </div>
         </section>
         <section id="results">
+            <div class="container header_container d-flex justify-content-center align-items-center flex-column">
+                
 
+                <div class="card glass_card d-flex justify-content-center flex-column m-4 p-3">
+                    <h3 class="text_ink fw-bold fs-1">Results</h3>
+                    
+                    <p class="text_ink">
+                        <br>
+                        These mods result in a much more informative gameplay experience. 
+                        Maybe I'm a little weird, but I love have access to as much information as possible and with these mods, I get to choose how it's formatted too.
+                        Here is a screenshot of what my game looks like with all my silly numbers drawn to my hud: 
+                        <br>
+                    </p>
+
+                    <div class="container-fluid text-center">
+                        <img src="../images/fullhud.png" id="fullhud">
+                    </div>
+
+                    <p class="text_ink">
+                        <br>
+                        In terms of learning, making the drag hud mod was an especially informative experience. 
+                        Prior to writing it, I had no prior exposure to event listeners and very little chaining function threads. 
+                        Now though, I feel very comfortable utilizing both in my future projects, be they in rSquirrel or other languages.
+                    </p>
+
+                </div>
+                
+            </div>
         </section>
-
+        <div class="container d-flex justify-content-center align-items-center mb-5">
+            <a class="btn project_link fs-1" href="../index.html">Back to Portfolio</a>
+        </div>
         
+        <footer>
+            <p class="pt-5 text-center text_ink">
+                Rowan Morahan<br>
+                rowanbrdm@gmail.com
+            </p>
+        </footer>
+        <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>       
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha384-GNFwBvfVxBkLMJpYMOABq3c+d3KnQxudP/mGPkzpZSTYykLBNsZEnG2D9G/X/+7D" crossorigin="anonymous" async></script>
     </body>

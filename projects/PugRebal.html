@@ -3,44 +3,147 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Bootstrap demo</title>
+        <title>PugRebal</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         <link rel="stylesheet" href="../css/style.css">
         <link rel="stylesheet" href="../css/PugRebalStyle.css">
     </head>
     <body>
-                <!----------------- nav (duh) ----------------->
+        <!----------------- nav (duh) ----------------->
 
         <nav id="nav_main" class="navbar fixed-top navbar-expand-lg" data-bs-theme="dark"
             aria-controls="nav_menu" aria-expanded="false" aria-label="Toggle navigation">
             <div class="container-fluid">
-                <a class="navbar-brand" href="#home">Home</a>
+                <a class="navbar-brand" href="../index.html">Back to Portfolio</a>
                 <button class="navbar-toggler m-3" type="button" data-bs-toggle="collapse" data-bs-target="#nav_menu">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse justify-content-end" id="nav_menu">
                     <ul class="navbar-nav justify-content-end mx-auto me-lg-0" id="nav_ul">
-                        <li class="nav-item"><a href="#about_me" class="nav-link">About Me</a></li>
-                        <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
-                        <li class="nav-item"><a href="#resume" class="nav-link">Resume</a></li>
-                        <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+                        <li class="nav-item"><a href="#proj_over" class="nav-link">Project Overview</a></li>
+                        <li class="nav-item"><a href="#implementation" class="nav-link">Implementation</a></li>
+                        <li class="nav-item"><a href="#results" class="nav-link">Results</a></li>
+                        <li class="nav-item"><label for="theme_changer" class="nav-link theme_label"></label></li>
                     </ul>
                 </div>
             </div>
         </nav>
-        <section id="home">
-            <div class="container header_container d-flex justify-content-center">
-                <div class="card glass_card align-items-center" id="home_title_card">
-                    <h1 id="home_name" class="home_title">Pug Rebalance</h1>
+
+        <input type="checkbox" id="theme_changer" hidden>
+
+        <section id="proj_over">
+            <div class="container header_container d-flex justify-content-center align-items-center flex-column">
+                
+                <div class="card glass_card align-items-center mt-5 mb-3" id="home_title_card">
+                    <h1 class="fw-bold home_title">Pug Rebalance</h1>
+                </div>
+
+                <a class="btn btn-primary project_link repo_link m-5" href="https://github.com/johndragstrafe/lurch_recreation" target="_blank">GitHub Repo</a>
+                
+                <div class="card glass_card d-flex justify-content-center flex-column m-4 p-3">
+                    <h3 class="text_ink fw-bold fs-1">Project Overview</h3>
+                    
+                    <p class="text_ink">
+                        My largest and most active project, especially considering my balance project was only made to inform how to make this one. 
+                        PugRebal is a mod for <strong>Titanfall 2: Northstar</strong> that among other features, reconfigures weapon behavior, spawns and has many custom gamemode setting to create a more enjoyable competitive capture the flag experience.
+                        <br>
+                        <br>
+                        This mod was made directly by, and for the "M2 Crew" Titanfall community I run. 
+                        However, the first lines were written long before I was even involved with the Titanfall community.
+                        This mod was initally written by an older competitive-focussed community back in 2022. 
+                        Back then it was only 5 or 6 .txt keyvalue files and 2-3 custom scripts. 
+                        A friend of mine and I picked it up in late 2025 and started working on making it, well, actually good. 
+                        <br>
+                        <br>
+                        At that point, I had recently made an early version of my balance project and was wanting to see how well my analysis would hold up to actual gameplay.
+                        I also had absolutely zero experience scripting with rSquirrel, or even using GitHub for that matter, so this was a big learning experience for me.
+                        Despite that, my friend, who certainly had more experience than me, but was also a beginner, and I managed to create a stable release by the end of March 2026.
+                        <br>
+                        <br>
+                        Because we have an active community of almost 600 members, there are always new ideas in the form of players complaining. 
+                        While it can be tiresome sometimes, I genuinely enjoy actively making the game more enjoyable for my community (and myself).
+                        At this point in time, there have been 5 of us that have made significant contributions and there are now dozens of custom scripts.
+                        Just to show it off a little, here is JUST the root vscripts folder:
+                    </p>
+                  
+                    <img src="../images/vscripts.png" class="big_img">
                 </div>
 
             </div>
         </section>
-        <section>
+        <section id="implementation">
+            <div class="container header_container d-flex justify-content-center align-items-center flex-column">
+                
 
+                <div class="card glass_card d-flex justify-content-center flex-column align-items-center m-4 p-3">
+                    <h3 class="text_ink fw-bold fs-1">Implementation</h3>
+
+                    <p class="text_ink">
+                        <br>
+                        The weapon changes are done via overriding the games default keyvalues by loading a syntactically identical version of their keyvalue .txt files after the vanilla ones are loaded.
+                        Since the modded keyvalues are loaded last, they are the ones the game utilizes. 
+                        On top of that, because the vanilla keyvalues still get loaded, we only need to include the keyvalues we change in our modded .txt files. 
+                        <br>
+                    </p>
+                    <div class="container-fluid text-center">
+                        <img src="../images/keyvalues.png" class="big_img">
+                        <p class="text_ink">
+                            (this isn't even half of them I just didn't want the screenshot to be huge)
+                        </p>
+                    </div>
+                    
+                    <p class="text_ink">
+                        <br>
+                        The bulk of the mod, though, is in the vscripts folder. This is where all the custom behavior is actually implemented, including the custom weapon tuning settings.
+                        While the actual data is stored in the .txt files, that data only gets applied to the weapon entities via the scripts in _PUGloadouts.nut. 
+                        <br>
+                        <br>
+                        Each of these files contains custom behavior that was carefully curated by our community, but I don't have infinite space to go through it all. 
+                        The last piece of implementation I want to show off is a snippet from sh_PUGriffs.nut. This is where the in-game playlistvar options are set up. 
+                        This is what allows players the freedom to tune their matches to whatever the playerbase desires.
+                    </p>
+
+                    <img src="../images/pugriffs.png" class="big_img">
+
+                </div>
+
+                
+            </div>
         </section>
+        <section id="results">
+            <div class="container header_container d-flex justify-content-center align-items-center flex-column">
 
-    
+                <div class="card glass_card d-flex justify-content-center flex-column align-items-center m-4 p-3">
+                    <h3 class="text_ink fw-bold fs-1">Results</h3>
+                    
+                    <p class="text_ink">
+                        I can't really show off the full results of PugRebal without showing off my whole community, because I'm sure it would not nearly be as active without this mod and all the work that has gone into it.
+                        What I can show off though is the menu that is created from that snippet from sh_PUGriffs.nut:  
+                    </p>
+
+                    <img src="../images/ingame.png" class="mid_img">
+
+                    <p class="text_ink">
+                        <br>
+                        Overall though, this has been the biggest and most informative project I have done so far. 
+                        Not only due to the sheer size and complexity, but also because of the community and connections I've built around it. 
+                        What started out as a couple idiots messing around with a 9 year old game has turned into a community of hundreds, and I think that's pretty cool.
+                    </p>
+                </div>
+                
+            </div>
+        </section>
+        <div class="container d-flex justify-content-center align-items-center mb-5">
+            <a class="btn project_link fs-1" href="../index.html">Back to Portfolio</a>
+        </div>
+        
+        <footer>
+            <p class="pt-5 text-center text_ink">
+                Rowan Morahan<br>
+                rowanbrdm@gmail.com
+            </p>
+        </footer>
+        <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>       
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha384-GNFwBvfVxBkLMJpYMOABq3c+d3KnQxudP/mGPkzpZSTYykLBNsZEnG2D9G/X/+7D" crossorigin="anonymous" async></script>
     </body>

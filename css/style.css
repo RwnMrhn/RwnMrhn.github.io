@@ -7,7 +7,11 @@ html, body{
     width: 100%;
     height: 100%;
     margin: 0;
-    background: var(--teal_dark);
+    background: var(--bg_base);
+}
+
+html{
+    scroll-behavior: smooth;
 }
 
 h4{
@@ -15,32 +19,33 @@ h4{
 }
 
 section{
-    padding-top: 5%;
-    min-height: 110vh;
+    padding: 5vh 0 7vh 0;
 }
 
 :root{
-    --ink_dark: #d2ddc8;
-    --green_dark: #007427d8;
-    --blue_dark: #151E3F;
-    --teal_dark: #0F7173;
-    --blue_vdark: #030027;
-    --ryu_pink: #ce0b52;
-    --onyx_dark: #131112;
-    --bs_dark: #212529;
-    --thistle_dark: 
-    --border: var(--ink_dark);
+    --ink: #d2ddc8;
+    --btn_base: #007427d8;
+    --primary: #151E3F;
+    --bg_base: #0F7173;
+    --ryu_pink: #d52590;
+    --bordout: #212529;
+    --glass: #00000050;
+    --thick_glass: #000000A0;
+    --lucent_ryu_pink: #d5259070;
+    --faded_ink: #d2ddc830;
+    --glass_invert: #FFFFFF50;
 }
 
-.colour_class{
-    --ink_dark: #d2ddc8;
-    --green_dark: #0fc04a70;
-    --blue_dark: #0347c7;
-    --ryu_pink: #ec1b68;
-}
-
-nav{
-    background-color: var(--blue_dark);
+:root:has(#theme_changer:checked){
+    --ink: #060707;
+    --glass: #FFFFFF50;
+    --thick_glass: #FFFFFFA0;
+    --bordout: #a4a4a5;
+    --primary: #81C3D7;
+    --faded_ink: #20222030;
+    --bg_base: #a7c2b5;
+    --btn_base: #0FFF95;
+    --glass_invert: #db93beaa;
 }
 
 /*general - custom classes*/
@@ -50,61 +55,108 @@ nav{
 }
 
 .section_container{
-    color: var(--ink_dark);
+    color: var(--ink);
     padding: 2.8em;
 }
 
 .glass_card{
-    background: rgba(0,0,0,0.35);
+    background-color: var(--glass);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-    border: 3px solid var(--bs_dark);
-    
+    border: 3px solid var(--bordout);
 }
 
 .text_ink{
-    color: var(--ink_dark);
+    color: var(--ink);
 }
 
 .big_img{
-    width: 75vw;
+    width: 100%;
+    border-radius: 5px;
 }
 
-/*general bs class modification*/
-
-/* .card{
-    transition: ease 0.4s;
+.mid_img{
+    width: 65%;
+    border-radius: 5px;
 }
 
-.card:hover{
-    transform: scale(1.4);
-    transition: ease 0.4s;
-    z-index: 2;
-
-} */
+.header_card{
+    padding: 0 2em;
+    border-radius: 5px;
+}
 
 /*navbar*/
 
-
+nav{
+    background-color: var(--primary);
+}
 
 /*bootstrap class modification - navbar*/
 
+
+/*clipping the nav*/
+.navbar{
+    padding-bottom: 3vh;
+    clip-path: polygon(
+        0 0,                        /* top-left */
+        100% 0,                     /* top-right */
+        100% 100%,                  /* bottom-right */
+        calc(65% + 25px) 100%,      /* bottom of the slanted edge (wide end of the notch) */
+        65% calc(100% - 25px),      /* top of the slanted edge (narrow end of the notch) */
+        0 calc(100% - 25px)         /* the notch's top meets the left edge */
+    );
+}
+
 .navbar-brand{
-    font-size: 3rem;
+    font-size: 3em;
     margin: 0;
     padding: .25em 1.5em;
     
 }
 
+.theme_label::before{ 
+    content: "Light Mode"; 
+}
+
+:root:has(#theme_changer:checked) .theme_label::before{ 
+    content: "Dark Mode"; 
+}
+
 .nav-link{
-    font-size: 1.8em;
+    font-size: 1.6em;
+}
+
+.nav-item{
+    width: fit-content;
+    padding-left: .2em;
+    padding-right: .2em;
+    height: 100%;
+    text-align: center;
+    border-radius: 5px;
+    
+}
+
+/*looks kinda small on bigger screens*/
+@media(min-width: 1280px){
+    .nav-link{
+        font-size: 2em;
+    }
+
+    .nav-item{
+        padding-left: .5em;
+        padding-right: .5em;
+    }
+
+    .navbar-brand{
+        font-size: 3.5em;
+    }
 }
 
 .navbar-brand,
 .nav-link{
     border: 4px solid transparent;
     border-radius: 5px;
-    color: var(--ink_dark);
+    color: var(--ink);
 }
 
 .navbar-brand:hover,
@@ -115,14 +167,6 @@ nav{
     transition: color .25s, border .25s;
 }
 
-.nav-item{
-    width: fit-content;
-    padding-left: .5em;
-    padding-right: .5em;
-    height: 100%;
-    text-align: center;
-    border-radius: 5px;
-}
 
 /*992px cause hamburger starts at lg sizes*/
 @media(max-width: 992px){
@@ -142,18 +186,48 @@ nav{
 /*home section*/
 
 #home{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    background: 
-        url(../images/snow_cropped.png);
-    background-size: cover;
+    overflow: clip;
+    position: relative;
+    min-height: 110vh;
+    
+    /*half trapezoid clip*/
+    clip-path: polygon(
+        0 0,                        /*top-left*/
+        100% 0,                     /*top-right*/
+        100% 100%,                  /*bottom-right*/
+        calc(25% + 25px) 100%,      /*bottom of slanted edge*/
+        25% calc(100% - 25px),      /*top of slanted edge*/
+        0 calc(100% - 25px)         /*notch top meets left edge*/
+    );
+}
+
+@keyframes snorallax{
+    from {transform: translateY(0) scale(1);}
+    to   {transform: translateY(40vh) scale(1.4);}
+}
+
+.snowy_background{
+    position: absolute;
+    inset: 0;
+    background: url(../images/snow_cropped.png) center/cover;
+    animation: snorallax linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 110vh;
+}
+
+@keyframes title_drop{
+    from {transform: translateY(40vh);}
+    to   {transform: translateY(70vh)}
 }
 
 #home_title_card{
+    transform: translateY(40vh);
+    position: absolute;
     width: 70%;
-    pointer-events: none;
+    animation: title_drop linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 70vh;
+
 }
 
 #home_subtext{
@@ -184,7 +258,7 @@ nav{
 .home_title{
     margin: 10px 0;
     width: 90%; 
-    color: var(--ink_dark);
+    color: var(--ink);
     font-size: 6em;
 }
 
@@ -193,6 +267,10 @@ nav{
 }
 
 /*about me section*/
+
+#about_me{
+    padding-top: 0;
+}
 
 #headshot_card{
     position: relative;
@@ -208,22 +286,127 @@ nav{
     height: 100%;
 }
 
-/*projects section*/
-
-.language_card{
-    color: var(--ink_dark);
-    padding: 0.8em;
+.about_card{
+    animation: fade_in ease both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 60%;
 }
 
-/*so the buttons vertically align on desktop 
-(i hate that i cant use display grid for this)*/
+@keyframes fade_in{
+    from {opacity: 0; transform: translateY(20px);}
+    to   {opacity: 1; transform: translateY(0);}
+}
 
-.mobile_project_link,
+/*projects section*/
+
+#projects{
+    position: relative;
+    overflow: clip;
+    z-index: 3;
+
+    padding: 5vh 0 15vh 0;
+
+    /*clip shape*/
+    clip-path: polygon(
+        0 0,                        /*top-left*/
+        75% 0,                      /*top-right notch: wide end*/
+        calc(75% + 25px) 25px,      /*top-right notch: narrow end*/
+        100% 25px,                  /*top-right notch meets right edge*/
+        100% 100%,                  /*bottom-right*/
+        calc(25% + 25px) 100%,      /*bottom-left notch: wide end*/
+        25% calc(100% - 25px),      /*bottom-left notch: narrow end*/
+        0 calc(100% - 25px)         /*bottom-left notch meets left edge*/
+    );
+}
+
+
+.hover_bg{
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+/*default section background*/
+#proj_default_bg{
+    background-image: url(../images/puter.jpg);
+    opacity: 1;
+    animation: zoomies linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 100%;
+}
+
+@keyframes zoomies{
+    from {transform: translateX(-6vw) scale(1.4)}
+    to   {transform: translateX(2vw) scale(1)}
+}
+
+#projects:has(#TFBal_card:hover) .bg1,
+#projects:has(#Lurch_card:hover) .bg2,
+#projects:has(#hud_card:hover) .bg3,
+#projects:has(#pug_card:hover) .bg4{
+    opacity: 1;
+}
+
+/*each project gets its own custom background class*/
+
+.bg1{
+    background-image: url(../images/graph_example.png);
+    filter: invert(); /*easier than making the actual graph dark*/
+}
+
+.bg2{
+    background-image: url(../images/lurchVec.png);
+}
+
+.bg3{
+    background-image: url(../images/hud_bg.png);
+}
+
+.bg4{
+    background-image: url(../images/BOOMTOWNss.png);
+}
+
+:root:has(#theme_changer:checked) .bg1{
+    filter: none;
+}
+
+:root:has(#theme_changer:checked) .bg2{
+    filter: invert();
+}
+
+.project_card > div,
+.project_card{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--ink);
+    padding: 0.8em;
+    transition: border .25s ease, background-color .25s ease;
+}
+
+.project_card > div.card-body > a.btn.project_link {
+    width: 60%;
+}
+
+/*make hovered card less transparent and outlined in pink*/
+.project_card:hover{
+    border-color: var(--ryu_pink);
+    transition: border .25s ease, background-color .25s ease;
+    background-color: var(--thick_glass);
+}
+
 .project_link{
-    color: var(--ink_dark);
+    border: 2px solid var(--ink);
+    color: var(--ink);
     text-decoration: none;
-    background-color: var(--green_dark);
-    border-color: var(--ink_dark);
+    background-color: var(--btn_base);
+    transition: background-color .25s;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
 
     /*for the shine anim*/
     position: relative;
@@ -231,8 +414,19 @@ nav{
     isolation: isolate;
 }
 
+/*card and button hover effects*/
+.project_card:hover .project_link{
+    transition: border-color .65s ease;
+    border-color: var(--ryu_pink);
+}
+
+.project_card:hover .project_link:hover{
+    transition: border-color .25s ease;
+    border-color: var(--ink);
+}
+
 /*shine anim content*/
-.mobile_project_link::before,
+
 .project_link::before{
     content: "";
     position: absolute;
@@ -243,47 +437,30 @@ nav{
     background: linear-gradient(
         120deg,
         transparent 10%,
-        rgba(255, 255, 255, 0.5) 50%,
+        var(--glass_invert) 50%,
         transparent 90%
     );
     transform: skewX(-20deg);
     pointer-events: none;
 }
 
-.mobile_project_link:hover,
+
 .project_link:hover{
     background-color: var(--ryu_pink);
-    border-color: var(--ink_dark);
-    color: var(--ink_dark);/*here cause there was some inconsistent misbehavior on link hovers*/
+    border-color: var(--ink);
+    color: var(--ink);/*here cause there was some inconsistent misbehavior on link hovers*/
     text-decoration: underline;
+    transition: background-color .25s ease;
+    
 }
 
-.mobile_project_link:hover::before,
-.project_link:hover::before{
-    animation: shine 0.6s ease-in-out;
+.project_card:hover .project_link::before{
+    animation: shine 0.9s ease-in-out;
 }
 
 @keyframes shine{
     from { left: -75%; }
     to   { left: 125%; }
-}
-
-.project_link{
-    display: inline-block;
-}
-
-.mobile_project_link{
-    display: none;
-}
-
-@media(max-width: 992px){
-    .mobile_project_link{
-        display: inline-block;
-    }
-    
-    .project_link{
-        display: none;
-    }
 }
 
 .repo_link{
@@ -293,15 +470,20 @@ nav{
 
 /*resume section*/
 
+#resume{
+    padding: 0;
+
+}
+
 @media(max-width: 992px){
     #personal_header{
         margin-top: 5%;
     }
 }
 
-
 #edu_body{
-    background-color: #fff;
+    background-color: var(--primary);
+    color: var(--ink);
     border-radius: 5px;
 }
 
@@ -315,21 +497,32 @@ nav{
     color: var(--ryu_pink);
 }
 
-.resume_card{
-    background: var(--blue_dark);
-}
-
 .resume_card_header{
     text-align: center;
     font-weight: bold;
-    color: var(--ink_dark);
+    color: var(--ink);
 }
 
 .resume_card_text{
-    color: var(--ink_dark);
+    color: var(--ink);
 }
 
 /*bs accordian mods*/
+
+/*style accordion colors*/
+.accordion{
+    --bs-accordion-border-color: var(--bordout);
+    --bs-accordion-active-bg: var(--primary);
+    --bs-accordion-active-color: var(--ryu_pink);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem var(--lucent_ryu_pink);
+}
+
+.accordian-button:not(.collapsed),
+.accordion-button,
+.accordion-item{
+    color: var(--ink);
+    background: var(--primary);
+}
 
 .accordion-body{
     padding: 2%;
@@ -354,7 +547,45 @@ nav{
 /*contact*/
 
 #contact{
-    min-height: auto;
+    background-color: var(--bordout);
+    z-index: 2;
+    clip-path: polygon(
+        0 0,                        /*top-left*/
+        25% 0,                      /*top of the slanted edge*/
+        calc(25% + 25px) 25px,      /*bottom of the slanted edge*/
+        100% 25px,                  /*notch bottom meets right edge*/
+        100% 100%,                  /*bottom-right */
+        0 100%                      /*bottom-left */
+    );
+}
+
+#git_icon{
+    font-size: 3em;
+    display: inline-block;
+    color: var(--btn_base);
+    transition: color 0.25s ease;
+    cursor: pointer;
+
+}
+
+#proj_git_icon{
+    display: inline-block;
+    color: var(--btn_base);
+    transition: color 0.25s ease;
+    cursor: pointer;
+
+}
+
+#proj_git_icon:hover,
+#git_icon:hover{
+    transform: scale(1.05);
+    transition: color 0.25s ease, transform 0.25s ease;
+    color: var(--ryu_pink);
+}
+
+#git_link{
+    max-width: 4em;
+    min-height: 4em;
 }
 
 #input_con{
@@ -367,10 +598,43 @@ nav{
     }
 }
 
+/*bs class*/
+
+.form-control{
+    border-width: 2px;
+    color: var(--ink);
+    border-color: var(--ink);
+    background-color: var(--glass);
+    transition: border-color .25s ease;
+
+}
+
+.form-control:focus{
+    transition: border-color .25s ease;
+    color: var(--ink);
+    border-color: var(--ryu_pink);
+    background-color: var(--glass);
+    box-shadow: none;
+}
+
+.form-control::placeholder{
+    color: var(--faded_ink);
+}
+
 /*footer*/
 
 footer{
-    height: 15vh;
+    height: 20vh;
+    margin-top: -30px;
+
     min-height: 40px;
-    background: var(--blue_dark);
+    background: var(--primary);
+    clip-path: polygon(
+        0 0,                        /*top-left*/
+        35% 0,                      /*top of the slanted edge*/
+        calc(35% + 25px) 25px,      /*bottom of the slanted edge*/
+        100% 25px,                  /*notch bottom meets right edge*/
+        100% 100%,                  /*bottom-right*/
+        0 100%                      /*bottom-left*/
+    );
 }

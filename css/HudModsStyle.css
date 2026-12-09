@@ -1,24 +1,82 @@
 html, body{
-    width: 100%;
-    height: 100%;
     margin: 0;
-    background: var(--crim_vio);
-}
-
-nav{
-    background-color: var(--night_bord);
+    background: url(../images/lurchcode.png), var(--bg_base);
+    background-size: cover;
+    height: 100%;
+    background-blend-mode: luminosity;
+    padding-top: 80px;
 }
 
 :root{
-    --crim_vio: #561643;
-    --night_bord: #6C0E23;
-    --dark_teal: #02394A;
-    --turq_surf: #0090C1;
-    --ink_dark: #d2ddc8;
+    --ink: #d2ddc8;
+    --btn_base: #5F3C7C;
+    --primary: #150578;
+    --bg_base: #3A4454;
+    --ryu_pink: #d52590;
+    --bordout: #212529;
+    --glass: #00000050;
+    --thick_glass: #000000A0;
+    --lucent_ryu_pink: #d5259070;
+    --faded_ink: #d2ddc830;
+    --glass_invert: #FFFFFF50;
 }
 
-.navbar-brand:hover,
-.nav-link:hover{
-    color: var(--turq_surf);
-    border: 4px solid var(--turq_surf);
+:root:has(#theme_changer:checked){
+    --ink: #060707;
+    --glass: #FFFFFF50;
+    --thick_glass: #FFFFFFA0;
+    --bordout: #a4a4a5;
+    --primary: #A99DFB;
+    --faded_ink: #20222030;
+    --bg_base: #78C0E0;
+    --btn_base: #C4AED6;
+    --glass_invert: #db93beaa;
+}
+
+.navbar-brand{
+    padding: .25em 0.9em;
+}
+
+#home_title_card{
+    position: relative;
+    transform: translateY(-10px);
+    animation: none;
+}
+
+@media(max-width: 768px){
+    .home_title{
+        font-size: 4.5em;
+    }
+}
+
+@media(max-width: 500px){
+    .home_title{
+        font-size: 3.2em;
+    }
+}
+
+@keyframes shine{
+    from { left: -75%; }
+    to   { left: 125%; }
+}
+
+.project_link:hover::before{
+    animation: shine 0.9s ease-in-out;
+}
+
+section > div{
+    animation: fade_in_out linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+}
+
+@keyframes fade_in_out {
+    entry 0%  {opacity: 0; transform: translateY(20px);}
+    entry 65% {opacity: 1; transform: translateY(0);}
+    exit 35%  {opacity: 1; transform: translateY(0);}
+    exit 100% {opacity: 0; transform: translateY(-20px);}
+}
+
+#fullhud{
+    max-width: 100%;
 }
