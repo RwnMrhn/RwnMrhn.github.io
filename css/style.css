@@ -98,12 +98,12 @@ nav{
 .navbar{
     padding-bottom: 3vh;
     clip-path: polygon(
-        0 0,                        /* top-left */
-        100% 0,                     /* top-right */
-        100% 100%,                  /* bottom-right */
-        calc(65% + 25px) 100%,      /* bottom of the slanted edge (wide end of the notch) */
-        65% calc(100% - 25px),      /* top of the slanted edge (narrow end of the notch) */
-        0 calc(100% - 25px)         /* the notch's top meets the left edge */
+        0 0,                        /*top-left*/
+        100% 0,                     /*top-right*/
+        100% 100%,                  /*bottom-right*/
+        calc(65% + 25px) 100%,      /*bottom of slanted edge*/
+        65% calc(100% - 25px),      /*top of slanted edge*/
+        0 calc(100% - 25px)         /*the notch top meets left edge*/
     );
 }
 
