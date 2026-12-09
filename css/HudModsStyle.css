@@ -1,6 +1,6 @@
 html, body{
     margin: 0;
-    background: url(../images/lurchcode.png), var(--bg_base);
+    background: url(../images/hudcode.png), var(--bg_base);
     background-size: cover;
     height: 100%;
     background-blend-mode: luminosity;
